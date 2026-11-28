@@ -319,6 +319,22 @@
             toggle-mode = "off";
         };
 
+        // Pulgar Num: tocar = clic izquierdo, mantener = capa Num, doble toque = doble clic
+        mo_clk: mo_click {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <40>;
+            hold-while-undecided;
+            bindings = <&mo>, <&mkp>;
+        };
+        td_clk: td_clk {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <170>;
+            bindings = <&mo_clk NUM LCLK>, <&mkp LCLK>;
+        };
+
         httl: ht_two_layers {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&mo>, <&to>;
@@ -380,7 +396,7 @@
     &kp LCTRL  &kp A  &hm LALT S  &hm LCTRL D  &hm LCMD F  &kp G      &kp H  &hm RCMD J  &hm RCTRL K  &hm RALT L  &kp SEMICOLON  &kp SQT
     &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
-                              &kp LEFT_COMMAND  &mo NUM  &kp SPACE      &kp ENTER  &mo NAV
+                              &kp LEFT_COMMAND  &td_clk  &kp SPACE      &kp ENTER  &mo NAV
                               &mkp RCLK  &mkp LCLK      &kp DELETE
             >;
         };
