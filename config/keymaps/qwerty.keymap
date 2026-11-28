@@ -381,7 +381,7 @@
     &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &kp LEFT_COMMAND  &mo NUM  &kp SPACE      &kp ENTER  &mo NAV
-                              &mkp RCLK  &kp BACKSPACE      &kp DELETE
+                              &mkp RCLK  &mkp LCLK      &kp DELETE
             >;
         };
 
