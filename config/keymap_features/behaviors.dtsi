@@ -219,6 +219,16 @@
             bindings = <&mkp RCLK>, <&mo 8>;  // tap/hold, double_tap
         };
 
+        // &tdtb (capa Num, tecla D): mantener = SCROLL, tocar = MOUSE, doble toque = BASE.
+        // Se usaba en qwerty.keymap pero no estaba definido (el build fallaba).
+        // Capas: BASE 0, MOUSE 7, SCROLL 9.
+        tdtb: td_mouse_scroll {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&httl 9 7>, <&to 0>;
+        };
+
         td_bore: BASE_or_EXTRA {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
