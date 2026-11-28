@@ -70,6 +70,10 @@
             , <&key_physical_attrs 100 100  348  420    3000   398   890>
             , <&key_physical_attrs 100 100 1052  420 (-3000)  1102   890>
             , <&key_physical_attrs 100 100 1052  414 (-1500)  1102   890>
+            // 4x6 extra thumbs: left lower x2, right lower x1
+            , <&key_physical_attrs 100 100  420  530    1500   470   580>
+            , <&key_physical_attrs 100 100  520  560    3000   570   610>
+            , <&key_physical_attrs 100 100  990  540 (-2500)  1040   590>
             ;
     };
 };

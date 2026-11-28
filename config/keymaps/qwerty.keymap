@@ -1,11 +1,12 @@
 /*
  * Keymap de Fernando (Charybdis 4x6).
  *
- * Es la misma definicion que el 3x6 (rama New_Charybdis_Fernando_Doutel_2026 /
- * My-config-from-previous-version): mismas capas, mismas teclas, space cadet
- * shifts, Cmd en el pulgar, capa condicional NUM+NAV -> SYM, sus combos y sus
- * macros. Lo unico nuevo es la fila superior de cada capa (marcada con
- * "fila nueva 4x6"), que desplaza todas las posiciones +12.
+ * Parte de su definicion del 3x6 (rama New_Charybdis_Fernando_Doutel_2026 +
+ * home row mods de la rama bindings): space cadet shifts, Cmd en el pulgar,
+ * capa condicional NUM+NAV -> SYM, sus combos y sus macros.
+ * Nuevo en el 4x6: fila superior en cada capa, 3 pulgares mas (2 izq, 1 der),
+ * sin las capas GAME y PHOTOS, y modo Windows (Extras > Mac/Win).
+ * Las teclas estan pensadas para el host en distribucion espanola.
  */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -26,17 +27,21 @@
 //    36     37     38     39    40      41        42     43     44     45     46     47
 // ╰──────┴──────┴──────┼──────┼──────┼──────┤  ├──────┼──────┼──────┴──────┴──────┴──────╯
 //                         48     49     50        51     52
+//                            53     54             55
 //                      ╰──────┴──────┴──────╯  ╰──────┴──────╯
-// #define BASE    0
-// #define NUM     1
-// #define NAV     2
-// #define SYM     3
-// #define GAME    4
-// #define PHOTOS  5
-// #define EXTRAS  6
-// #define MOUSE   7
-// #define SLOW    8
-// #define SCROLL  9
+
+#define BASE        0
+#define WIN         1   // Extras > Mac/Win. Cambia Cmd<->Ctrl y los atajos de Windows
+#define NUM         2
+#define NAV         3
+#define SYM         4
+#define EXTRAS      5
+#define MOUSE       6
+#define SLOW        7   // config/trackball/charybdis_pointer.dtsi
+#define SCROLL      8   // config/trackball/charybdis_pointer.dtsi
+#define NUM_WIN     9
+#define EXTRAS_WIN 10
+#define MOUSE_WIN  11
 
 / {
     macros {
@@ -250,13 +255,39 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
-        Third_Layer {
-            if-layers = <1 2>;
-            then-layer = <3>;
+        // Num + Nav a la vez -> Sym (igual que en tu 3x6)
+        sym_layer {
+            if-layers = <NUM NAV>;
+            then-layer = <SYM>;
+        };
+
+        // Modo Windows: capas que sustituyen sólo los atajos que cambian entre Mac y Windows
+        num_win {
+            if-layers = <WIN NUM>;
+            then-layer = <NUM_WIN>;
+        };
+        extras_win {
+            if-layers = <WIN EXTRAS>;
+            then-layer = <EXTRAS_WIN>;
+        };
+        mouse_win {
+            if-layers = <WIN MOUSE>;
+            then-layer = <MOUSE_WIN>;
         };
     };
 
     behaviors {
+        // Home row mods de tu config 3x6 (rama bindings)
+        hm: homerow_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <175>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <185>;
+            bindings = <&kp>, <&kp>;
+        };
+
         httl: ht_two_layers {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&mo>, <&to>;
@@ -265,19 +296,19 @@
             tapping-term-ms = <125>;
         };
 
-        // &tdtb (NUM, tecla D). No estaba definido en tu 3x6; reconstruido de tu
+        // &tdtb (Num, tecla D). No estaba definido en tu 3x6; reconstruido de tu
         // rama feature/driver-change: mantener = SCROLL, tocar = MOUSE, doble toque = BASE.
         tdtb: td_mouse_scroll {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&httl 9 7>, <&to 0>;
+            bindings = <&httl SCROLL MOUSE>, <&to BASE>;
         };
 
         td_bore: BASE_or_EXTRA {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            bindings = <&mo 6>, <&to 0>;
+            bindings = <&mo EXTRAS>, <&to BASE>;
         };
     };
 
@@ -287,17 +318,17 @@
         CapsWord {
             bindings = <&caps_word>;
             key-positions = <29 30>;      // G + H
-            layers = <0>;
+            layers = <BASE>;
         };
 
         MiddleClick {
             bindings = <&mkp MCLK>;
-            key-positions = <40 49>;      // V + pulgar NUM
+            key-positions = <40 49>;      // V + pulgar Num
         };
 
         RightClick {
             bindings = <&mkp RCLK>;
-            key-positions = <28 49>;      // F + pulgar NUM
+            key-positions = <28 49>;      // F + pulgar Num
         };
 
         BASE_or_EXTRAS {
@@ -308,119 +339,174 @@
 
     keymap {
         compatible = "zmk,keymap";
+
         BASE {
+            display-name = "Base";
             bindings = <
 // fila nueva 4x6
-&kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
-// ╭────────────────┬──────────────┬─────────────────────────┬─────────────────────────────┬──────────────────┬──────────────────╮  ╭────────────────┬─────────────────┬──────────────────────────────────┬──────────────────────────────┬────────────────────────┬──────────────╮
-&kp TAB              &kp Q  &kp W  &kp E             &kp R  &kp T        &kp Y      &kp U  &kp I      &kp O    &kp P          &kp BACKSPACE
-// ├────────────────┼──────────────┼─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┼──────────────────────────────┼────────────────────────┼──────────────┤
-&kp LCTRL            &kp A  &kp S  &kp D             &kp F  &kp G        &kp H      &kp J  &kp K      &kp L    &kp SEMICOLON  &kp SQT
-// ├────────────────┼──────────────┼─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┼──────────────────────────────┼────────────────────────┼──────────────┤
-&mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C             &kp V  &kp B        &kp N      &kp M  &kp COMMA  &kp DOT  &kp FSLH       &mt RSHIFT LPAR
-// ╰────────────────┴──────────────┴─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┴──────────────────────────────┴────────────────────────┴──────────────╯
-                                   &kp LEFT_COMMAND  &mo 1  &kp SPACE    &kp ENTER  &mo 2
-                                                                          // ╰─────────────┴──────────────────┴──────────────────╯  ╰────────────────┴──────────────╯
+    &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5      &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
+    &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BACKSPACE
+    &kp LCTRL  &kp A  &hm LALT S  &hm LCTRL D  &hm LCMD F  &kp G      &kp H  &hm RCMD J  &hm RCTRL K  &hm RALT L  &kp SEMICOLON  &kp SQT
+    &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &kp LEFT_COMMAND  &mo NUM  &kp SPACE      &kp ENTER  &mo NAV
+                              &kp LEFT_ALT  &kp BACKSPACE      &kp DELETE
             >;
         };
 
-       NUM {
+        WIN {
+            display-name = "Win";
             bindings = <
 // fila nueva 4x6
-&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-&kp ESCAPE            &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4   &kp NUMBER_5    &kp NUMBER_6   &kp N7              &kp N8              &kp N9            &kp N0         &kp BACKSPACE
-&trans                &none         &none         &tdtb         &kp BACKSPACE  &kp HOME        &kp PAGE_UP    &kp LEFT_ARROW      &kp DOWN_ARROW      &kp UP_ARROW      &kp RIGHT      &trans
-&mt LEFT_SHIFT GRAVE  &none         &none         &none         &none          &kp END         &kp PAGE_DOWN  &kp LA(LEFT_ARROW)  &kp LA(DOWN_ARROW)  &kp LA(UP_ARROW)  &kp LA(RIGHT)  &mt RIGHT_SHIFT TILDE
-                                                  &trans        &trans         &trans          &kp ENTER      &kp RIGHT_ALT
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &kp LGUI  &trans  &trans  &hm LGUI D  &hm LCTRL F  &trans      &trans  &hm RCTRL J  &hm RGUI K  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &kp LCTRL  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
+            >;
+        };
+
+        NUM {
+            display-name = "Num";
+            bindings = <
+// fila nueva 4x6
+    &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6      &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+    &kp ESCAPE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5      &kp NUMBER_6  &kp N7  &kp N8  &kp N9  &kp N0  &kp BACKSPACE
+    &trans  &none  &none  &tdtb  &kp BACKSPACE  &kp HOME      &kp PAGE_UP  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT  &trans
+    &mt LEFT_SHIFT GRAVE  &none  &none  &none  &none  &kp END      &kp PAGE_DOWN  &kp LA(LEFT_ARROW)  &kp LA(DOWN_ARROW)  &kp LA(UP_ARROW)  &kp LA(RIGHT)  &mt RIGHT_SHIFT TILDE
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &kp ENTER  &kp RIGHT_ALT
+                              &trans  &trans      &trans
             >;
         };
 
         NAV {
+            display-name = "Nav";
             bindings = <
 // fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&kp GRAVE     &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT    &kp RS(N6)     &kp LS(N7)        &kp LS(N8)         &kp LS(NUMBER_9)  &kp LS(N0)  &kp BACKSPACE
-&trans        &trans    &trans  &trans    &trans      &trans         &kp EQUAL      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH     &kp GRAVE   &trans
-&kp RA(APOS)  &none     &none   &none     &none       &none          &kp LS(EQUAL)  &kp LS(MINUS)     &kp RIGHT_BRACE    &kp PIPE          &none       &kp RA(NON_US_HASH)
-                                &trans    &trans      &trans         &trans         &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &kp GRAVE  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT      &kp RS(N6)  &kp LS(N7)  &kp LS(N8)  &kp LS(NUMBER_9)  &kp LS(N0)  &kp BACKSPACE
+    &trans  &trans  &trans  &trans  &trans  &trans      &kp EQUAL  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp GRAVE  &trans
+    &kp RA(APOS)  &none  &none  &none  &none  &none      &kp LS(EQUAL)  &kp LS(MINUS)  &kp RIGHT_BRACE  &kp PIPE  &none  &kp RA(NON_US_HASH)
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
             >;
         };
 
         SYM {
+            display-name = "Sym";
             bindings = <
 // fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&none                &none         &none         &kp RA(NUMBER_5)  &none         &none           &none   &none            &ext_power EP_ON   &ext_power EP_OFF  &none  &none
-&bt BT_CLR           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4    &none   &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &none              &none  &none
-&mt LSHIFT RA(LBKT)  &none         &none         &none             &none         &none           &none   &none            &none              &none              &none  &mt LSHIFT RA(RBKT)
-                                                 &trans            &trans        &trans          &trans  &trans
-            >;
-        };
-
-        GAME {
-            bindings = <
-// fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&kp N1  &kp TAB    &kp Q  &kp W   &kp E      &kp R           &none  &none  &none  &none  &none  &none
-&kp N2  &kp LCTRL  &kp A  &kp S   &kp D      &kp F           &none  &none  &none  &none  &none  &none
-&kp N3  &kp LSHFT  &kp Z  &kp X   &kp C      &kp V           &none  &none  &none  &none  &none  &none
-                          &none   &kp SPACE  &kp LEFT_ALT    &none  &none
-            >;
-        };
-
-        PHOTOS {
-            bindings = <
-// fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans          &kp LA(LC(LS(Z)))  &kp LA(LC(LS(E)))  &kp LA(LC(LS(A)))  &kp LA(LC(LS(S)))  &kp LA(LC(LS(B)))    &none   &none   &none  &none  &none  &none
-&kp LC(LA(E))   &kp LEFT           &kp DOWN           &kp UP             &kp RIGHT          &kp LCTRL            &none   &none   &none  &none  &none  &trans
-&kp LS(DELETE)  &kp LA(LS(A))      &kp LA(KP_N1)      &kp LA(KP_N2)      &kp LA(KP_N3)      &none                &none   &none   &none  &none  &none  &none
-                                                      &trans             &trans             &trans               &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &none  &none  &none  &kp RA(NUMBER_5)  &none  &none      &none  &none  &ext_power EP_ON  &ext_power EP_OFF  &none  &none
+    &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &none  &none  &none
+    &mt LSHIFT RA(LBKT)  &none  &none  &none  &none  &none      &none  &none  &none  &none  &none  &mt LSHIFT RA(RBKT)
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
             >;
         };
 
         EXTRAS {
+            display-name = "Extras";
             bindings = <
 // fila nueva 4x6
-&rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none
-&kp C_POWER       &shrug  &lgtm     &gcm      &none  &kp C_BRIGHTNESS_INC    &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2       &bt BT_SEL 3  &out OUT_TOG     &bt BT_CLR
-&kp C_SLEEP       &shit   &py_iter  &js_iter  &none  &kp C_BRIGHTNESS_DEC    &none         &kp C_PREVIOUS  &kp C_PLAY_PAUSE   &kp C_STOP    &kp C_NEXT       &none
-&kp C_AL_COFFEE   &none   &none     &none     &none  &clip_hist              &new_dir      &kp K_MUTE      &kp C_VOLUME_DOWN  &kp C_VOLUME_UP   &kp PRINTSCREEN  &studio_unlock
-                                    &none     &none  &none                   &none         &none
+    &rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI      &rgb_ug RGB_BRD  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none
+    &kp C_POWER  &shrug  &lgtm  &gcm  &none  &kp C_BRIGHTNESS_INC      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &out OUT_TOG  &bt BT_CLR
+    &kp C_SLEEP  &shit  &py_iter  &js_iter  &tog WIN  &kp C_BRIGHTNESS_DEC      &none  &kp C_PREVIOUS  &kp C_PLAY_PAUSE  &kp C_STOP  &kp C_NEXT  &none
+    &kp LC(LG(Q))  &none  &none  &none  &none  &none      &kp LG(LS(N))  &kp K_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp LG(LS(N4))  &studio_unlock
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &none  &none  &none      &none  &none
+                              &none  &none      &none
             >;
         };
 
         MOUSE {
+            display-name = "Mouse";
             bindings = <
 // fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&none    &msc MOVE_LEFT  &msc MOVE_UP    &mmv MOVE_UP    &msc MOVE_DOWN   &msc MOVE_RIGHT    &none  &none            &none      &none         &none          &none
-&kp TAB  &mkp MB4        &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MB5           &none  &kp RIGHT_SHIFT  &kp RCTRL  &kp LEFT_ALT  &kp LCMD  &none
-&none    &kp C_AC_UNDO   &kp C_AC_CUT    &kp C_AC_COPY   &kp C_AC_PASTE   &mkp MCLK          &none  &none            &none      &none         &none          &none
-                                         &trans          &trans           &trans             &kp RETURN              &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &none  &msc MOVE_LEFT  &msc MOVE_UP  &mmv MOVE_UP  &msc MOVE_DOWN  &msc MOVE_RIGHT      &none  &none  &none  &none  &none  &none
+    &kp TAB  &mkp MB4  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MB5      &none  &kp RIGHT_SHIFT  &kp RCTRL  &kp LEFT_ALT  &kp LCMD  &none
+    &none  &kp LG(Z)  &kp LG(X)  &kp LG(C)  &kp LG(V)  &mkp MCLK      &none  &none  &none  &none  &none  &none
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &kp RETURN  &trans
+                              &trans  &trans      &trans
             >;
         };
 
         SLOW {
+            display-name = "Slow";
             bindings = <
 // fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-                              &trans    &trans    &trans    &trans    &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
             >;
         };
 
         SCROLL {
+            display-name = "Scroll";
             bindings = <
 // fila nueva 4x6
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
-                              &trans    &trans    &trans    &trans    &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
             >;
         };
+
+        NUM_WIN {
+            display-name = "Num Win";
+            bindings = <
+// fila nueva 4x6
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LC(LEFT_ARROW)  &kp LC(DOWN_ARROW)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
+            >;
+        };
+
+        EXTRAS_WIN {
+            display-name = "Extras Win";
+            bindings = <
+// fila nueva 4x6
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &kp LG(L)  &trans  &trans  &trans  &trans  &clip_hist      &new_dir  &trans  &trans  &trans  &kp PRINTSCREEN  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
+            >;
+        };
+
+        MOUSE_WIN {
+            display-name = "Mouse Win";
+            bindings = <
+// fila nueva 4x6
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LGUI  &trans  &kp LCTRL  &trans
+    &trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+// pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
+                              &trans  &trans  &trans      &trans  &trans
+                              &trans  &trans      &trans
+            >;
+        };
+
     };
 };
