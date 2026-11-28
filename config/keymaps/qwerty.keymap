@@ -297,6 +297,16 @@
 
     behaviors {
         // Home row mods de tu config 3x6 (rama bindings)
+        // Espacio al tocar, clic derecho (mantenido) al mantener
+        spc_rclk: space_rclick {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mkp>, <&kp>;
+        };
+
         hm: homerow_mod {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -370,12 +380,12 @@
 
         MiddleClick {
             bindings = <&mkp MCLK>;
-            key-positions = <40 53>;      // V + pulgar Num (abajo)
+            key-positions = <40 49>;      // V + pulgar Clic/Num
         };
 
         RightClick {
             bindings = <&mkp RCLK>;
-            key-positions = <28 53>;      // F + pulgar Num (abajo)
+            key-positions = <28 49>;      // F + pulgar Clic/Num
         };
 
         BASE_or_EXTRAS {
@@ -396,8 +406,8 @@
     &kp LCTRL  &kp A  &hm LALT S  &hm LCTRL D  &hm LCMD F  &kp G      &kp H  &hm RCMD J  &hm RCTRL K  &hm RALT L  &kp SEMICOLON  &kp SQT
     &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
-                              &kp LEFT_COMMAND  &mkp LCLK  &kp SPACE      &kp ENTER  &mo NAV
-                              &td_clk  &mkp RCLK      &kp DELETE
+                              &kp LEFT_COMMAND  &td_clk  &spc_rclk RCLK SPACE      &kp ENTER  &mo NAV
+                              &kp LG(C)  &kp LG(V)      &tog WIN
             >;
         };
 
@@ -411,7 +421,7 @@
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &kp LCTRL  &trans  &trans      &trans  &trans
-                              &trans  &trans      &trans
+                              &kp LC(C)  &kp LC(V)      &trans
             >;
         };
 
