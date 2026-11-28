@@ -45,6 +45,23 @@
 
 / {
     macros {
+        // Modo Windows: activa la capa WIN y pone la luz en azul fijo
+        mode_win: mode_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&macro_tap &win_on WIN &rgb_ug RGB_ON &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(240,100,40)>;
+        };
+
+        // Modo Mac: quita la capa WIN y vuelve a la luz por defecto (respiración)
+        mode_mac: mode_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings = <&macro_tap &win_off WIN &rgb_ug RGB_ON &rgb_ug RGB_EFS_CMD 1 &rgb_ug RGB_COLOR_HSB(0,100,40)>;
+        };
 
 
         shrug: shrug { // shrug emoji ¯\_(ツ)_/¯
@@ -290,6 +307,18 @@
             bindings = <&kp>, <&kp>;
         };
 
+        // Modo Windows / Mac. En Windows la luz es siempre azul fijo.
+        win_on: win_layer_on {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "on";
+        };
+        win_off: win_layer_off {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+        };
+
         httl: ht_two_layers {
             compatible = "zmk,behavior-hold-tap";
             bindings = <&mo>, <&to>;
@@ -352,7 +381,7 @@
     &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &kp LEFT_COMMAND  &mo NUM  &kp SPACE      &kp ENTER  &mo NAV
-                              &kp LEFT_ALT  &kp BACKSPACE      &kp DELETE
+                              &mkp RCLK  &kp BACKSPACE      &kp DELETE
             >;
         };
 
@@ -486,7 +515,7 @@
             display-name = "Extras Win";
             bindings = <
 // fila nueva 4x6
-    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+    &trans  &none  &none  &none  &none  &trans      &trans  &none  &none  &none  &none  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
     &kp LG(L)  &trans  &trans  &trans  &trans  &clip_hist      &new_dir  &trans  &trans  &trans  &kp PRINTSCREEN  &trans
