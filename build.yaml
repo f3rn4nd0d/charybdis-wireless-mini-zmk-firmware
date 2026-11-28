@@ -19,7 +19,7 @@ include:
       - charybdis_right_bt
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
       # - focal
       # - graphite
@@ -33,7 +33,7 @@ include:
       - charybdis_dongle
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
       # - focal
       # - graphite
@@ -62,7 +62,7 @@ include:
     board: nice_nano//zmk
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
     builds:
       - shield: charybdis_left_dongle
@@ -80,7 +80,7 @@ include:
     board: nice_nano//zmk
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
     builds:
       - shield: charybdis_left_dongle
@@ -96,7 +96,7 @@ include:
     board: xiao_ble//zmk
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
     builds:
       - shield: charybdis_left_dongle
@@ -116,7 +116,7 @@ include:
     board: xiao_ble//zmk
     keymap:
       - qwerty
-      - colemak_dh
+      # - colemak_dh  # trackball SLOW/SCROLL layers now follow the qwerty (Fernando) keymap: 8/9
       # - canary
     builds:
       - shield: charybdis_left_dongle

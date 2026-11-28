@@ -1,4 +1,12 @@
-/* upstream bindings and behaviors */
+/*
+ * Keymap de Fernando (Charybdis 4x6).
+ *
+ * Es la misma definicion que el 3x6 (rama New_Charybdis_Fernando_Doutel_2026 /
+ * My-config-from-previous-version): mismas capas, mismas teclas, space cadet
+ * shifts, Cmd en el pulgar, capa condicional NUM+NAV -> SYM, sus combos y sus
+ * macros. Lo unico nuevo es la fila superior de cada capa (marcada con
+ * "fila nueva 4x6"), que desplaza todas las posiciones +12.
+ */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
@@ -8,16 +16,8 @@
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/rgb.h>
 
-/* local overlays */
-#include "keymap_features/prospector_brightness.dtsi"
-#include "keymap_features/macros.dtsi"
-#include "keymap_features/behaviors.dtsi"
-#include "keymap_features/combos.dtsi"
-
-/ {
-/* --- KEYMAP CONFIG --- */
 // ╭──────┬──────┬──────┬──────┬──────┬──────╮  ╭──────┬──────┬──────┬──────┬──────┬──────╮
-//    00     01     02     03    04      05        06     07     08     09     10     11
+//    00     01     02     03    04      05        06     07     08     09     10     11      <- fila nueva
 // ├──────┼──────┼──────┼──────┼──────┼──────┤  ├──────┼──────┼──────┼──────┼──────┼──────┤
 //    12     13     14     15    16      17        18     19     20     21     22     23
 // ├──────┼──────┼──────┼──────┼──────┼──────┤  ├──────┼──────┼──────┼──────┼──────┼──────┤
@@ -32,125 +32,394 @@
 // #define NAV     2
 // #define SYM     3
 // #define GAME    4
-// #define EXTRAS  5
-// #define SLOW    6
-// #define SCROLL  7
+// #define PHOTOS  5
+// #define EXTRAS  6
+// #define MOUSE   7
+// #define SLOW    8
+// #define SCROLL  9
 
-// This shared keymap builds for prospector and non-prospector firmwares. 
-// This stubs the key bindings that are contained in the prospector module
-// so non-prospector firmware can build.
-#ifndef CONFIG_SHIELD_PROSPECTOR_ADAPTER
-    behaviors {
-        /omit-if-no-ref/ pbl: prospector_brightness_stub {
-            compatible = "zmk,behavior-macro-two-param";
-            #binding-cells = <2>;
-            bindings = <&none>;
+/ {
+    macros {
+
+
+        shrug: shrug { // shrug emoji ¯\_(ツ)_/¯
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings
+                // ¯ (Macron)
+                = <&macro_press &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp U>
+                , <&macro_release &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp N0 &kp N0 &kp A &kp F &kp SPC>
+                // \
+                , <&macro_tap &kp BACKSLASH>
+                , <&macro_tap &kp BACKSLASH>
+                // _
+                , <&macro_tap &kp UNDER>
+                // (
+                , <&macro_tap &kp LPAR>
+                // ツ (Katakana Letter Tu)
+                , <&macro_press &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp U>
+                , <&macro_release &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp N3 &kp N0 &kp C &kp N4 &kp SPC>
+                // )
+                , <&macro_tap &kp RPAR>
+                // _
+                , <&macro_tap &kp UNDER>
+                // /
+                , <&macro_tap &kp FSLH>
+                // ¯ (Macron)
+                , <&macro_press &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp U>
+                , <&macro_release &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp N0 &kp N0 &kp A &kp F &kp SPC>
+                ;
+        };
+
+        gcm: gcm { // git commit WIP
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings = <
+                &macro_tap &kp G &kp I &kp T &kp SPACE
+                &kp C &kp O &kp M &kp M &kp I &kp T &kp SPACE
+                &kp MINUS &kp A &kp M &kp SPACE
+                &kp DQT &kp LS(W) &kp LS(I) &kp LS(P) &kp DQT
+            >;
+        };
+
+        lgtm: lgtm { // LGTM Approval
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings = <
+                &macro_tap
+                &kp LS(L) &kp LS(G) &kp LS(T) &kp LS(M)
+                &kp SPACE &kp MINUS &kp SPACE
+                &kp LS(A) &kp P &kp P &kp R &kp O &kp V &kp E &kp D &kp EXCL
+            >;
+        };
+
+        py_iter: py_iter { // PYTHON_ITERATION_WITH_INDEX
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings
+                = <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp EQUAL>                      // "="
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp N0>                         // "0"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp HASH>                       // "#"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp N &kp SPACE &kp C &kp A &kp S &kp E &kp SPACE>  // "in case "
+                , <&macro_tap &kp I &kp T &kp E &kp M &kp S>  // "items"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp S &kp SPACE>          // "is "
+                , <&macro_tap &kp E &kp M &kp P &kp T &kp Y>  // "empty"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp A &kp N &kp D &kp SPACE>    // "and "
+                , <&macro_tap &kp Y &kp O &kp U &kp SPACE>    // "you "
+                , <&macro_tap &kp N &kp E &kp E &kp D &kp SPACE>  // "need "
+                , <&macro_tap &kp T &kp H &kp E &kp SPACE>    // "the "
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp A &kp F &kp T &kp E &kp R>  // "after"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp T &kp H &kp E &kp SPACE>    // "the "
+                , <&macro_tap &kp L &kp O &kp O &kp P>        // "loop"
+                , <&macro_tap &kp RET>                        // newline
+                , <&macro_tap &kp F &kp O &kp R &kp SPACE>    // "for "
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp COMMA &kp SPACE>            // ", "
+                , <&macro_tap &kp I &kp T &kp E &kp M>        // "item"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp N &kp SPACE>          // "in "
+                , <&macro_tap &kp E &kp N &kp U &kp M &kp E &kp R &kp A &kp T &kp E>  // "enumerate"
+                , <&macro_tap &kp LPAR>                       // "("
+                , <&macro_tap &kp I &kp T &kp E &kp M &kp S>  // "items"
+                , <&macro_tap &kp COMMA &kp SPACE>            // ", "
+                , <&macro_tap &kp S &kp T &kp A &kp R &kp T>  // "start"
+                , <&macro_tap &kp EQUAL>                      // "="
+                , <&macro_tap &kp N1>                         // "1"
+                , <&macro_tap &kp RPAR>                       // ")"
+                , <&macro_tap &kp COLON>                      // ":"
+                , <&macro_tap &kp RET>                        // newline
+                , <&macro_tap &kp SPACE &kp SPACE &kp SPACE &kp SPACE>  // 4 spaces
+                , <&macro_tap &kp P &kp R &kp I &kp N &kp T>  // "print"
+                , <&macro_tap &kp LPAR>                       // "("
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp COMMA &kp SPACE>            // ", "
+                , <&macro_tap &kp I &kp T &kp E &kp M>        // "item"
+                , <&macro_tap &kp RPAR>                       // ")"
+                ;
+        };
+
+        js_iter: js_iter { // JS_ITERATION_WITH_INDEX
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings
+                = <&macro_tap &kp L &kp E &kp T &kp SPACE>    // "let "
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp SPACE &kp EQUAL &kp SPACE>  // " = "
+                , <&macro_tap &kp N0>                         // "0"
+                , <&macro_tap &kp SEMI>                       // ";"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp FSLH &kp FSLH>             // "//"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp N &kp SPACE &kp C &kp A &kp S &kp E &kp SPACE>  // "in case "
+                , <&macro_tap &kp I &kp T &kp E &kp M &kp S>  // "items"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp S &kp SPACE>          // "is "
+                , <&macro_tap &kp E &kp M &kp P &kp T &kp Y>  // "empty"
+                , <&macro_tap &kp RET>                        // newline
+                , <&macro_tap &kp F &kp O &kp R &kp SPACE>    // "for "
+                , <&macro_tap &kp LPAR>                       // "("
+                , <&macro_tap &kp C &kp O &kp N &kp S &kp T>  // "const"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp I &kp T &kp E &kp M>        // "item"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp O &kp F &kp SPACE>          // "of "
+                , <&macro_tap &kp I &kp T &kp E &kp M &kp S>  // "items"
+                , <&macro_tap &kp RPAR>                       // ")"
+                , <&macro_tap &kp SPACE>
+                , <&macro_tap &kp LBRC>                       // "{"
+                , <&macro_tap &kp RBRC>                       // "}"
+                , <&macro_tap &kp LEFT_ARROW>
+                , <&macro_tap &kp RET>                        // newline
+                , <&macro_tap &kp SPACE &kp SPACE &kp SPACE &kp SPACE>  // 4 spaces
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp PLUS &kp PLUS>              // "++"
+                , <&macro_tap &kp SEMI>                       // ";"
+                , <&macro_tap &kp RET>                        // newline
+                , <&macro_tap &kp C &kp O &kp N &kp S &kp O &kp L &kp E>  // "console"
+                , <&macro_tap &kp DOT>                        // "."
+                , <&macro_tap &kp L &kp O &kp G>              // "log"
+                , <&macro_tap &kp LPAR>                       // "("
+                , <&macro_tap &kp C &kp O &kp U &kp N &kp T>  // "count"
+                , <&macro_tap &kp COMMA &kp SPACE>            // ", "
+                , <&macro_tap &kp I &kp T &kp E &kp M>        // "item"
+                , <&macro_tap &kp RPAR>                       // ")"
+                , <&macro_tap &kp SEMI>                       // ";"
+                ;
+        };
+
+        shit: shit { // SUDO_BANG_BANG
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings
+                = <&macro_tap &kp S &kp U &kp D &kp O>  // "sudo"
+                , <&macro_tap &kp SPACE>                // space
+                , <&macro_tap &kp EXCL &kp EXCL>        // "!!"
+                , <&macro_tap &kp RET>                  // Enter key
+                ;
+        };
+        
+        clip_hist: clip_hist { // CLIPBOARD_HISTORY
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings 
+                = <&macro_press &kp LGUI>
+                , <&macro_tap &kp V>
+                , <&macro_release &kp LGUI>
+                ;
+        };
+        
+        new_dir: new_dir { // NEW_DIRECTORY
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LCTRL &kp LSHFT>
+                , <&macro_tap &kp N>
+                , <&macro_release &kp LCTRL &kp LSHFT>
+                ;
         };
     };
-#endif
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        Third_Layer {
+            if-layers = <1 2>;
+            then-layer = <3>;
+        };
+    };
+
+    behaviors {
+        httl: ht_two_layers {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&mo>, <&to>;
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <125>;
+        };
+
+        // &tdtb (NUM, tecla D). No estaba definido en tu 3x6; reconstruido de tu
+        // rama feature/driver-change: mantener = SCROLL, tocar = MOUSE, doble toque = BASE.
+        tdtb: td_mouse_scroll {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&httl 9 7>, <&to 0>;
+        };
+
+        td_bore: BASE_or_EXTRA {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            bindings = <&mo 6>, <&to 0>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+
+        CapsWord {
+            bindings = <&caps_word>;
+            key-positions = <29 30>;      // G + H
+            layers = <0>;
+        };
+
+        MiddleClick {
+            bindings = <&mkp MCLK>;
+            key-positions = <40 49>;      // V + pulgar NUM
+        };
+
+        RightClick {
+            bindings = <&mkp RCLK>;
+            key-positions = <28 49>;      // F + pulgar NUM
+        };
+
+        BASE_or_EXTRAS {
+            bindings = <&td_bore>;
+            key-positions = <50 51>;      // Espacio + Enter
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
         BASE {
-            display-name = "Base";
             bindings = <
-    &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
-// ╭───────────────┬────────────────┬────────────────┬─────────────────┬─────────────────┬──────╮  ╭──────┬──────────────────┬──────────────────┬─────────────────┬─────────────────┬─────────────╮
-    &kp C_AC_SEARCH  &kp Q            &kp W            &kp E             &kp R             &kp T    &kp Y   &kp U              &kp I              &kp O             &kp P           &td_layers
-// ├───────────────┼────────────────┼────────────────┼─────────────────┼─────────────────┼──────┤  ├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────┤
-    &kp TAB          &ht_left_tp LCMD A  &ht_left LALT S  &ht_left LSHFT D  &ht_left LCTRL F  &kp G    &kp H   &ht_right RCTRL J  &ht_right RSHFT K  &ht_right_tp LALT L  &ht_right_tp RCMD SEMICOLON   &kp DEL
-// ├───────────────┼────────────────┼────────────────┼─────────────────┼─────────────────┼──────┤  ├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────────┼─────────────┤
-    &clip_hist       &kp Z            &kp X            &kp C             &kp V             &kp B    &kp N   &kp M              &mm_cm_sc          &mm_pr_col        &mm_qm_ex          &kp FSLH
-// ╰───────────────┴────────────────┴────────────────┼─────────────────┼─────────────────┼──────┤  ├──────┼──────────────────┼──────────────────┴─────────────────┴─────────────────┴─────────────╯
-                                                             &td_esc_scrl_slow   &td_clk  &bs_num 1 BACKSPACE   &kp ENTER  &td_space_nav
-                                                         // ╰──────────────────┴─────────┴──────╯  ╰──────────┴──────────────╯
+// fila nueva 4x6
+&kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
+// ╭────────────────┬──────────────┬─────────────────────────┬─────────────────────────────┬──────────────────┬──────────────────╮  ╭────────────────┬─────────────────┬──────────────────────────────────┬──────────────────────────────┬────────────────────────┬──────────────╮
+&kp TAB              &kp Q  &kp W  &kp E             &kp R  &kp T        &kp Y      &kp U  &kp I      &kp O    &kp P          &kp BACKSPACE
+// ├────────────────┼──────────────┼─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┼──────────────────────────────┼────────────────────────┼──────────────┤
+&kp LCTRL            &kp A  &kp S  &kp D             &kp F  &kp G        &kp H      &kp J  &kp K      &kp L    &kp SEMICOLON  &kp SQT
+// ├────────────────┼──────────────┼─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┼──────────────────────────────┼────────────────────────┼──────────────┤
+&mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C             &kp V  &kp B        &kp N      &kp M  &kp COMMA  &kp DOT  &kp FSLH       &mt RSHIFT LPAR
+// ╰────────────────┴──────────────┴─────────────────────────┼─────────────────────────────┼──────────────────┼──────────────────┤  ├────────────────┼─────────────────┼──────────────────────────────────┴──────────────────────────────┴────────────────────────┴──────────────╯
+                                   &kp LEFT_COMMAND  &mo 1  &kp SPACE    &kp ENTER  &mo 2
+                                                                          // ╰─────────────┴──────────────────┴──────────────────╯  ╰────────────────┴──────────────╯
             >;
         };
 
-        NUM {
-            display-name = "Num";
+       NUM {
             bindings = <
-    &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-&none   &none  &none   &none  &none          &none            &kp PLUS     &mm_f7             &mm_f8             &mm_f9             &mm_f10            &none
-&trans   &none  &none  &none  &kp BACKSPACE  &kp LSHIFT       &kp KP_MINUS &mm_f4             &mm_f5             &mm_f6             &mm_f11            &none
-&none    &none  &kp X  &none  &none          &none            &kp EQUAL    &mm_f1             &mm_f2             &mm_f3             &mm_f12            &kp KP_SLASH
-                       &none  &none          &trans           &kp N0     &kp SPACE
+// fila nueva 4x6
+&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
+&kp ESCAPE            &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4   &kp NUMBER_5    &kp NUMBER_6   &kp N7              &kp N8              &kp N9            &kp N0         &kp BACKSPACE
+&trans                &none         &none         &tdtb         &kp BACKSPACE  &kp HOME        &kp PAGE_UP    &kp LEFT_ARROW      &kp DOWN_ARROW      &kp UP_ARROW      &kp RIGHT      &trans
+&mt LEFT_SHIFT GRAVE  &none         &none         &none         &none          &kp END         &kp PAGE_DOWN  &kp LA(LEFT_ARROW)  &kp LA(DOWN_ARROW)  &kp LA(UP_ARROW)  &kp LA(RIGHT)  &mt RIGHT_SHIFT TILDE
+                                                  &trans        &trans         &trans          &kp ENTER      &kp RIGHT_ALT
             >;
         };
 
         NAV {
-            display-name = "Nav";
             bindings = <
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&none    &msc MOVE_LEFT  &msc MOVE_UP    &none        &msc MOVE_DOWN  &msc MOVE_RIGHT     &detach_session  &create_or_attach  &next_pane   &show_sessions  &sync_panes       &none
-&kp TAB  &mkp MB4        &kp LALT        &kp LSHFT    &kp LCTRL       &mkp MB5            &h_split         &kp LEFT_ARROW     &kp DOWN     &kp UP          &kp RIGHT_ARROW   &none
-&none    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP &mmv MOVE_RIGHT &none               &v_split         &kp HOME           &kp PG_DN    &kp PG_UP       &kp END           &none
-                                                      &none   &none   &none               &none   &trans
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&kp GRAVE     &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT    &kp RS(N6)     &kp LS(N7)        &kp LS(N8)         &kp LS(NUMBER_9)  &kp LS(N0)  &kp BACKSPACE
+&trans        &trans    &trans  &trans    &trans      &trans         &kp EQUAL      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH     &kp GRAVE   &trans
+&kp RA(APOS)  &none     &none   &none     &none       &none          &kp LS(EQUAL)  &kp LS(MINUS)     &kp RIGHT_BRACE    &kp PIPE          &none       &kp RA(NON_US_HASH)
+                                &trans    &trans      &trans         &trans         &trans
             >;
         };
 
         SYM {
-            display-name = "Sym";
             bindings = <
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&none  &kp TILDE  &kp DLLR  &kp CARET  &move_line_up    &mc_add_above      &kp AMPS   &kp PLUS     &kp LBKT  &kp RBKT  &kp PRCNT  &kp BSLH
-&none  &kp UNDER  &kp LT    &kp GT     &kp BACKSPACE    &delete_line       &kp GRAVE  &kp KP_MINUS &kp LPAR  &kp RPAR  &kp ASTRK  &kp PIPE
-&none  &home_dir  &none     &kp HASH   &move_line_down  &mc_add_below      &code_blk  &kp EQUAL    &kp LBRC  &kp RBRC  &kp AT     &kp FSLH
-                                       &none  &trans     &trans            &trans   &trans
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&none                &none         &none         &kp RA(NUMBER_5)  &none         &none           &none   &none            &ext_power EP_ON   &ext_power EP_OFF  &none  &none
+&bt BT_CLR           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4    &none   &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &none              &none  &none
+&mt LSHIFT RA(LBKT)  &none         &none         &none             &none         &none           &none   &none            &none              &none              &none  &mt LSHIFT RA(RBKT)
+                                                 &trans            &trans        &trans          &trans  &trans
             >;
         };
 
         GAME {
-            display-name = "Game";
             bindings = <
-    &kp ESC  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &trans  &trans  &trans  &trans  &trans  &trans
-&kp N1  &kp TAB    &kp Q  &kp W   &kp E      &kp R           &none  &none  &none  &none  &none  &trans
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&kp N1  &kp TAB    &kp Q  &kp W   &kp E      &kp R           &none  &none  &none  &none  &none  &none
 &kp N2  &kp LCTRL  &kp A  &kp S   &kp D      &kp F           &none  &none  &none  &none  &none  &none
-&kp N3  &kp LSHFT  &kp Y  &kp X   &kp C      &kp V           &none  &none  &none  &none  &none  &none
+&kp N3  &kp LSHFT  &kp Z  &kp X   &kp C      &kp V           &none  &none  &none  &none  &none  &none
                           &none   &kp SPACE  &kp LEFT_ALT    &none  &none
             >;
         };
 
-        EXTRAS {
-            display-name = "Xtra";
+        PHOTOS {
             bindings = <
-    &rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none
-&studio_unlock    &shrug          &lgtm           &gcm            &pbl PBL_INC    &kp C_BRIGHTNESS_INC    &out OUT_TOG  &bt BT_SEL 0    &bt BT_SEL 1       &bt BT_SEL 2      &bt BT_SEL 3     &none
-&kp C_SLEEP       &sudo           &none           &pbl PBL_TOG    &pbl PBL_DEC    &kp C_BRIGHTNESS_DEC    &none         &kp C_PREVIOUS  &kp C_PLAY_PAUSE   &kp C_STOP        &kp C_NEXT       &none
-&kp C_AL_COFFEE   &kp C_AC_UNDO   &kp C_AC_CUT    &kp C_AC_COPY   &kp C_AC_PASTE  &none                   &new_dir      &kp K_MUTE      &kp C_VOLUME_DOWN  &kp C_VOLUME_UP   &kp PRINTSCREEN  &none
-                                                                                   &none  &none  &none    &none         &none
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans          &kp LA(LC(LS(Z)))  &kp LA(LC(LS(E)))  &kp LA(LC(LS(A)))  &kp LA(LC(LS(S)))  &kp LA(LC(LS(B)))    &none   &none   &none  &none  &none  &none
+&kp LC(LA(E))   &kp LEFT           &kp DOWN           &kp UP             &kp RIGHT          &kp LCTRL            &none   &none   &none  &none  &none  &trans
+&kp LS(DELETE)  &kp LA(LS(A))      &kp LA(KP_N1)      &kp LA(KP_N2)      &kp LA(KP_N3)      &none                &none   &none   &none  &none  &none  &none
+                                                      &trans             &trans             &trans               &trans  &trans
+            >;
+        };
+
+        EXTRAS {
+            bindings = <
+// fila nueva 4x6
+&rgb_ug RGB_TOG  &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &none
+&kp C_POWER       &shrug  &lgtm     &gcm      &none  &kp C_BRIGHTNESS_INC    &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2       &bt BT_SEL 3  &out OUT_TOG     &bt BT_CLR
+&kp C_SLEEP       &shit   &py_iter  &js_iter  &none  &kp C_BRIGHTNESS_DEC    &none         &kp C_PREVIOUS  &kp C_PLAY_PAUSE   &kp C_STOP    &kp C_NEXT       &none
+&kp C_AL_COFFEE   &none   &none     &none     &none  &clip_hist              &new_dir      &kp K_MUTE      &kp C_VOLUME_DOWN  &kp C_VOLUME_UP   &kp PRINTSCREEN  &studio_unlock
+                                    &none     &none  &none                   &none         &none
+            >;
+        };
+
+        MOUSE {
+            bindings = <
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&none    &msc MOVE_LEFT  &msc MOVE_UP    &mmv MOVE_UP    &msc MOVE_DOWN   &msc MOVE_RIGHT    &none  &none            &none      &none         &none          &none
+&kp TAB  &mkp MB4        &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MB5           &none  &kp RIGHT_SHIFT  &kp RCTRL  &kp LEFT_ALT  &kp LCMD  &none
+&none    &kp C_AC_UNDO   &kp C_AC_CUT    &kp C_AC_COPY   &kp C_AC_PASTE   &mkp MCLK          &none  &none            &none      &none         &none          &none
+                                         &trans          &trans           &trans             &kp RETURN              &trans
             >;
         };
 
         SLOW {
-            display-name = "Slow";
             bindings = <
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-// ╭────────┬────────┬────────┬────────┬────────┬────────╮  ╭────────┬────────┬────────┬────────┬────────┬────────╮
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ├────────┼────────┼────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┼────────┼────────┼────────┤
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ├────────┼────────┼────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┼────────┼────────┼────────┤
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ╰────────┴────────┴────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┴────────┴────────┴────────╯
-                                  &trans   &trans   &trans      &trans   &trans
-                             // ╰────────┴────────┴────────╯  ╰────────┴────────╯
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+                              &trans    &trans    &trans    &trans    &trans
             >;
         };
 
         SCROLL {
-            display-name = "Scroll";
             bindings = <
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-// ╭────────┬────────┬────────┬────────┬────────┬────────╮  ╭────────┬────────┬────────┬────────┬────────┬────────╮
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ├────────┼────────┼────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┼────────┼────────┼────────┤
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ├────────┼────────┼────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┼────────┼────────┼────────┤
-    &trans    &trans   &trans   &trans   &trans   &trans      &trans   &trans   &trans   &trans   &trans   &trans
-// ╰────────┴────────┴────────┼────────┼────────┼────────┤  ├────────┼────────┼────────┴────────┴────────┴────────╯
-                                  &trans   &trans   &trans      &trans   &trans
-                             // ╰────────┴────────┴────────╯  ╰────────┴────────╯
+// fila nueva 4x6
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+&trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+                              &trans    &trans    &trans    &trans    &trans
             >;
         };
     };
