@@ -307,13 +307,29 @@
             bindings = <&mkp>, <&kp>;
         };
 
-        hm: homerow_mod {
+        // Home row mods mano izquierda: sólo actúan como modificador si la otra tecla es de la mano derecha o un pulgar
+        hml: homerow_mod_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <175>;
             quick-tap-ms = <150>;
             require-prior-idle-ms = <185>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47  48 49 50 51 52 53 54 55>;
+            hold-trigger-on-release;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Home row mods mano derecha: sólo con teclas de la mano izquierda o pulgares
+        hmr: homerow_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <175>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <185>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41  48 49 50 51 52 53 54 55>;
+            hold-trigger-on-release;
             bindings = <&kp>, <&kp>;
         };
 
@@ -403,7 +419,7 @@
 // fila nueva 4x6
     &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5      &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp DELETE
     &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BACKSPACE
-    &kp LCTRL  &kp A  &hm LALT S  &hm LCTRL D  &hm LCMD F  &kp G      &kp H  &hm RCMD J  &hm RCTRL K  &hm RALT L  &kp SEMICOLON  &kp SQT
+    &kp LCTRL  &kp A  &hml LALT S  &hml LCTRL D  &hml LCMD F  &kp G      &kp H  &hmr RCMD J  &hmr RCTRL K  &hmr RALT L  &kp SEMICOLON  &kp SQT
     &mt LEFT_SHIFT STAR  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHIFT LPAR
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &kp LEFT_COMMAND  &td_clk  &spc_rclk RCLK SPACE      &kp ENTER  &mo NAV
@@ -417,7 +433,7 @@
 // fila nueva 4x6
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-    &kp LGUI  &trans  &trans  &hm LGUI D  &hm LCTRL F  &trans      &trans  &hm RCTRL J  &hm RGUI K  &trans  &trans  &trans
+    &kp LGUI  &trans  &trans  &hml LGUI D  &hml LCTRL F  &trans      &trans  &hmr RCTRL J  &hmr RGUI K  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &kp LCTRL  &trans  &trans      &trans  &trans
@@ -458,8 +474,8 @@
             bindings = <
 // fila nueva 4x6
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-    &none  &none  &none  &kp RA(NUMBER_5)  &none  &none      &none  &none  &ext_power EP_ON  &ext_power EP_OFF  &none  &none
-    &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &none  &none  &none
+    &none  &none  &none  &kp RA(NUMBER_5)  &none  &none      &none  &none  &none  &none  &none  &none
+    &none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &none  &none  &none
     &mt LSHIFT RA(LBKT)  &none  &none  &none  &none  &none      &none  &none  &none  &none  &none  &mt LSHIFT RA(RBKT)
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &trans  &trans  &trans      &trans  &trans
