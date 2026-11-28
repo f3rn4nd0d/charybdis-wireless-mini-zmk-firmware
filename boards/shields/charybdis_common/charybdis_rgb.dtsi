@@ -1,11 +1,12 @@
 /*
- * RGB underglow / per-key RGB (WS2812 / SK6812 family) for each half.
+ * Per-key RGB (WS2812 / SK6812 family) for each half, driven by
+ * zmk-rgb-matrix (effects in charybdis_rgb_fx.dtsi).
  *
  * ASSUMPTION - verify against your wiring:
  *   - LED data-in (DIN) wired to pro_micro D15 (nRF52840 P1.13) on BOTH halves.
- *   - chain-length = number of LEDs per half. 27 = one LED per key on the
- *     left half (24 matrix keys + 3 thumbs). Adjust to your build; using a
- *     value larger than the real strip is harmless, smaller leaves LEDs dark.
+ *   - 29 LEDs per half, chained in the same order as the Bastard Keyboards
+ *     Charybdis 4x6 PCB (QMK keyboards/bastardkb/charybdis/4x6). The order is
+ *     set by "mapping" in each half's overlay.
  *
  * SPI3 is used because SPI0 is taken by the PMW3610 trackball on the right half.
  */
@@ -42,7 +43,7 @@
         spi-max-frequency = <4000000>;
 
         /* WS2812 */
-        chain-length = <27>;
+        chain-length = <29>;
         spi-one-frame = <0x70>;
         spi-zero-frame = <0x40>;
 
@@ -50,8 +51,8 @@
     };
 };
 
-/ {
-    chosen {
-        zmk,underglow = &led_strip;
-    };
+#include "charybdis_rgb_fx.dtsi"
+
+&rgb_matrix {
+    strip = <&led_strip>;
 };

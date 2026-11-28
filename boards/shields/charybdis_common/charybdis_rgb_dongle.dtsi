@@ -1,58 +1,10 @@
 /*
- * Dummy 1-LED strip for the dongle (central).
- *
- * In dongle mode the dongle is the split central. ZMK only forwards the
- * global &rgb_ug behavior to the halves if the behavior also exists on the
- * central, and that requires CONFIG_ZMK_RGB_UNDERGLOW (which in turn needs a
- * led strip). The dongle has no LEDs, so we point a 1-LED strip at an unused
- * pin (P0.10 - D16 on nice!nano, NFC2 pad on XIAO BLE). Nothing has to be wired.
- *
- * SPI0 is used because SPI3 belongs to the Prospector display, and SPI1/I2C1
- * to the ambient light sensor. SPI0 shares its peripheral with I2C0, which
- * the dongle does not use.
+ * The dongle has no LEDs. It still declares the RGB matrix (without a strip)
+ * so that it can send the layer state and the &rgb_matrix / &zone key presses
+ * to the halves. See charybdis_rgb_fx.dtsi.
  */
-#include <dt-bindings/led/led.h>
+#include "charybdis_rgb_fx.dtsi"
 
-&i2c0 {
-    status = "disabled";
-};
-
-&pinctrl {
-    spi0_led_default: spi0_led_default {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 10)>;
-        };
-    };
-
-    spi0_led_sleep: spi0_led_sleep {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 10)>;
-            low-power-enable;
-        };
-    };
-};
-
-&spi0 {
-    compatible = "nordic,nrf-spim";
-    status = "okay";
-
-    pinctrl-0 = <&spi0_led_default>;
-    pinctrl-1 = <&spi0_led_sleep>;
-    pinctrl-names = "default", "sleep";
-
-    dongle_led_strip: ws2812@0 {
-        compatible = "worldsemi,ws2812-spi";
-        reg = <0>;
-        spi-max-frequency = <4000000>;
-        chain-length = <1>;
-        spi-one-frame = <0x70>;
-        spi-zero-frame = <0x40>;
-        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-    };
-};
-
-/ {
-    chosen {
-        zmk,underglow = &dongle_led_strip;
-    };
+&rgb_matrix {
+    mapping = <>;
 };
