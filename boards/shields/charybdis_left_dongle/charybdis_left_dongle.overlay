@@ -1,4 +1,5 @@
 #include "../charybdis_common/charybdis.dtsi"
+#include "../charybdis_common/charybdis_rgb.dtsi"
 
 &kscan0 {
 	compatible = "zmk,kscan-gpio-matrix";
@@ -17,5 +18,6 @@
 		, <&pro_micro 5 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 4 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 9 GPIO_ACTIVE_HIGH>
+		, <&pro_micro 14 GPIO_ACTIVE_HIGH> // NEW 4x6 number row - ASSUMED pin (D14 / P1.11), verify wiring
 		;
 };
