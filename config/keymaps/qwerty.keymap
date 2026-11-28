@@ -261,7 +261,9 @@
             then-layer = <SYM>;
         };
 
-        // Modo Windows: capas que sustituyen sólo los atajos que cambian entre Mac y Windows
+        // Modo Windows: capas que sustituyen sólo los atajos que cambian entre Mac y Windows.
+        // En Num, los shift tocados dan < y > en Mac (macOS ISO intercambia GRAVE y NON_US_BSLH);
+        // en Windows se manda NON_US_BSLH para obtener lo mismo.
         num_win {
             if-layers = <WIN NUM>;
             then-layer = <NUM_WIN>;
@@ -473,7 +475,7 @@
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-    &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LC(LEFT_ARROW)  &kp LC(DOWN_ARROW)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &trans
+    &mt LEFT_SHIFT NON_US_BSLH  &trans  &trans  &trans  &trans  &trans      &trans  &kp LC(LEFT_ARROW)  &kp LC(DOWN_ARROW)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &mt RIGHT_SHIFT LS(NON_US_BSLH)
 // pulgares: izq 3 de arriba | der 2 de arriba | izq 2 de abajo (nuevas) | der 1 de abajo (nueva)
                               &trans  &trans  &trans      &trans  &trans
                               &trans  &trans      &trans
