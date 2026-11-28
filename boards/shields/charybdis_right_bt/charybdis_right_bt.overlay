@@ -1,4 +1,5 @@
 #include "../charybdis_common/charybdis.dtsi"
+#include "../charybdis_common/charybdis_rgb_none.dtsi"
 #include "../charybdis_trackball/charybdis_pmw3610.dtsi"
 #include "../../config/trackball/charybdis_pointer.dtsi"
 
@@ -29,6 +30,7 @@
 		, <&pro_micro 5 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 4 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 9 GPIO_ACTIVE_HIGH>
+		, <&pro_micro 21 GPIO_ACTIVE_HIGH> // 4x6 number row: F4 on the Bastard Keyboards PCB = D21 (P0.31)
 		;
 };
 
@@ -37,3 +39,19 @@
     status = "okay";
     device = <&trackball>;
 };
+
+/* Right-half LED order, for when its LEDs are wired (see charybdis_rgb_none.dtsi):
+ * &rgb_matrix {
+ *     mapping = <
+ *         11 23 35 47
+ *         46 34 22 10
+ *          9 21 33 45
+ *         44 32 20  8
+ *          7 19 31 43
+ *          6 18 30 42
+ *         51 52 55
+ *         KP_RGB_NO_KEY(1150, 500)
+ *         KP_RGB_NO_KEY(1250, 470)
+ *     >;
+ * };
+ */

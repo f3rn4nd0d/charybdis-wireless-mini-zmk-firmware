@@ -1,0 +1,62 @@
+/*
+ * Per-key RGB (WS2812 / SK6812 family) for each half, driven by
+ * zmk-rgb-matrix (effects in charybdis_rgb_fx.dtsi).
+ *
+ * ASSUMPTION - verify against your wiring:
+ *   - LED data-in (DIN): the Bastard Keyboards PCB wires it to the controller's
+ *     D3 pin in QMK naming (PD3) = pro_micro D1 = nice!nano P0.06.
+ *   - Only the LEFT half uses this file. On the right half P0.06 is the
+ *     trackball (PMW3610) IRQ, so the right half has no LED strip, see
+ *     charybdis_rgb_none.dtsi.
+ *   - 29 LEDs per half, chained in the same order as the Bastard Keyboards
+ *     Charybdis 4x6 PCB (QMK keyboards/bastardkb/charybdis/4x6). The order is
+ *     set by "mapping" in each half's overlay.
+ *
+ * SPI3 drives the WS2812 data line.
+ */
+#include <dt-bindings/led/led.h>
+
+&pinctrl {
+    spi3_default: spi3_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+        };
+    };
+
+    spi3_sleep: spi3_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
+&spi3 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+
+    pinctrl-0 = <&spi3_default>;
+    pinctrl-1 = <&spi3_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    led_strip: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+
+        /* SPI */
+        reg = <0>; /* ignored, but necessary for SPI bindings */
+        spi-max-frequency = <4000000>;
+
+        /* WS2812 */
+        chain-length = <29>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+    };
+};
+
+#include "charybdis_rgb_fx.dtsi"
+
+&rgb_matrix {
+    strip = <&led_strip>;
+};

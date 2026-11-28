@@ -1,0 +1,171 @@
+/*
+ * Per-key RGB effects with zmk-rgb-matrix (https://github.com/gudzpoz/zmk-rgb-matrix).
+ *
+ * Included by BOTH halves and by the dongle. The halves and the dongle must
+ * declare the same effects and overlays in the same order, otherwise the
+ * halves fall out of sync. Each half adds its own strip + LED mapping
+ * (charybdis_rgb.dtsi + the half's overlay); the dongle has no LEDs
+ * (charybdis_rgb_dongle.dtsi) but still owns the layer/Bluetooth state and
+ * forwards it to the halves.
+ *
+ * Keymap controls:
+ *   &rgb_matrix RGB_TOG / RGB_BRI / RGB_BRD           power and brightness
+ *   &zone RGB_EFF / RGB_EFR / RGB_EFS_CMD n           next / previous / pick effect
+ *   &zone RGB_HUI / RGB_HUD / RGB_SAI / RGB_SAD       color of the current effect
+ *   &zone RGB_SPI / RGB_SPD                           speed of the current effect
+ *
+ * Layer numbers below follow config/keymaps/qwerty.keymap:
+ *   WIN = 1, NUM = 2, NAV = 3.
+ */
+#include <dt-bindings/keypaw/rgb_matrix.h>
+
+/ {
+    rgb_conditions: rgb_conditions {
+        compatible = "keypaw,rgb-conditions";
+
+        cond_win: cond_win {
+            compatible = "keypaw,rgb-condition-layer";
+            layer = <1>;
+        };
+        cond_num: cond_num {
+            compatible = "keypaw,rgb-condition-layer";
+            layer = <2>;
+        };
+        cond_nav: cond_nav {
+            compatible = "keypaw,rgb-condition-layer";
+            layer = <3>;
+        };
+        cond_batt: cond_batt {
+            compatible = "keypaw,rgb-condition-battery";
+            below = <20>;
+            state = "discharging";
+        };
+    };
+
+    rgb_matrix: rgb {
+        compatible = "keypaw,rgb-matrix";
+        #binding-cells = <2>;
+        physical-layout = <&charybdis_physical_layout>;
+        initial-on;
+        initial-brightness = <40>;
+        /* cap to save battery */
+        max-brightness = <70>;
+        /* LEDs go dark when the keyboard is idle (30 s) and in deep sleep (15 min) */
+        idle-brightness = <0>;
+
+        /* Base effects, cycled with &zone RGB_EFF. Effect 0 is the default. */
+        zone: zone {
+            compatible = "keypaw,rgb-overlay";
+            controllable;
+            #binding-cells = <2>;
+            all-leds;
+            initial-effect = <0>;
+
+            /* 0: the key you press lights up and fades out */
+            fx_react: fx_react {
+                compatible = "keypaw,rgb-matrix-reactive";
+                spread = "disc";
+                spread-radius = <150>;
+                multi;
+                palette = "gradient";
+                background-brightness = <8>;
+                color = <0x00A0FF>;
+                duration = <700>;
+            };
+            /* 1: a ring spreads out from each key press */
+            fx_ripple: fx_ripple {
+                compatible = "keypaw,rgb-matrix-ripple";
+                color = <0x00FFC0>;
+                duration = <900>;
+            };
+            /* 2: brightness breathing */
+            fx_breathe: fx_breathe {
+                compatible = "keypaw,rgb-matrix-breathe";
+                mode = "brightness";
+                color = <0xFF4000>;
+                duration = <3000>;
+            };
+            /* 3: rainbow turning around the thumbs */
+            fx_rainbow: fx_rainbow {
+                compatible = "keypaw,rgb-matrix-rainbow";
+                basis = "pinwheel";
+                duration = <5000>;
+            };
+            /* 4: random keys twinkle */
+            fx_star: fx_star {
+                compatible = "keypaw,rgb-matrix-starlight";
+                smooth;
+                color = <0x8040FF>;
+                duration = <2500>;
+            };
+            /* 5: rain drops falling down the columns */
+            fx_rain: fx_rain {
+                compatible = "keypaw,rgb-matrix-rain";
+                color = <0x0080FF>;
+                duration = <1500>;
+            };
+            /* 6: green "digital rain" */
+            fx_matrix: fx_matrix {
+                compatible = "keypaw,rgb-matrix-digital-rain";
+                color = <0x00FF40>;
+                duration = <1500>;
+            };
+            /* 7: the keys you use most glow hotter */
+            fx_heat: fx_heat {
+                compatible = "keypaw,rgb-matrix-heatmap";
+            };
+            /* 8: whole keyboard cycles through the colors */
+            fx_spectrum: fx_spectrum {
+                compatible = "keypaw,rgb-matrix-spectrum";
+                duration = <8000>;
+            };
+            /* 9: one fixed color (change it with hue/saturation) */
+            fx_solid: fx_solid {
+                compatible = "keypaw,rgb-matrix-solid";
+                color = <0xFFFFFF>;
+            };
+        };
+
+        /* While Num is held: green */
+        ovl_num: ovl_num {
+            compatible = "keypaw,rgb-overlay";
+            condition = <&cond_num>;
+            all-leds;
+            fx_num {
+                compatible = "keypaw,rgb-matrix-solid";
+                color = <0x00FF00>;
+            };
+        };
+
+        /* While Nav is held: purple */
+        ovl_nav: ovl_nav {
+            compatible = "keypaw,rgb-overlay";
+            condition = <&cond_nav>;
+            all-leds;
+            fx_nav {
+                compatible = "keypaw,rgb-matrix-solid";
+                color = <0x8000FF>;
+            };
+        };
+
+        /* Windows mode: always solid blue, on top of everything above */
+        ovl_win: ovl_win {
+            compatible = "keypaw,rgb-overlay";
+            condition = <&cond_win>;
+            all-leds;
+            fx_win {
+                compatible = "keypaw,rgb-matrix-solid";
+                color = <0x0000FF>;
+            };
+        };
+
+        /* Battery below 20 %: the outer top key of that half (Esc / Supr) breathes red-yellow */
+        ovl_batt: ovl_batt {
+            compatible = "keypaw,rgb-overlay-battery";
+            condition = <&cond_batt>;
+            local;
+            keys = <0 11>;
+            mode = "hue";
+        };
+    };
+};

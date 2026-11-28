@@ -1,4 +1,5 @@
 #include "../charybdis_common/charybdis.dtsi"
+#include "../charybdis_common/charybdis_rgb.dtsi"
 
 &kscan0 {
 	compatible = "zmk,kscan-gpio-matrix";
@@ -17,5 +18,21 @@
 		, <&pro_micro 5 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 4 GPIO_ACTIVE_HIGH>
 		, <&pro_micro 9 GPIO_ACTIVE_HIGH>
+		, <&pro_micro 21 GPIO_ACTIVE_HIGH> // 4x6 number row: F4 on the Bastard Keyboards PCB = D21 (P0.31)
 		;
+};
+
+/* LED chain order of the left half (29 LEDs, Bastard Keyboards Charybdis 4x6 PCB):
+ * columns snake from the outer column inwards, then the 5 thumbs. Numbers are
+ * key positions in config/charybdis-layouts.dtsi. */
+&rgb_matrix {
+    mapping = <
+         0 12 24 36
+        37 25 13  1
+         2 14 26 38
+        39 27 15  3
+         4 16 28 40
+         5 17 29 41
+        54 53 48 49 50
+    >;
 };

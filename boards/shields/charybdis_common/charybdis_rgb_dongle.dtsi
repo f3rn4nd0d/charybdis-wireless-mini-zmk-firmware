@@ -1,0 +1,2 @@
+/* The dongle has no LEDs: see charybdis_rgb_none.dtsi. */
+#include "charybdis_rgb_none.dtsi"

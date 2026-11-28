@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: 280Zo
       url-base: https://github.com/280Zo
+    - name: gudzpoz
+      url-base: https://github.com/gudzpoz
 
   projects:
     - name: zmk
@@ -16,6 +18,11 @@ manifest:
     - name: prospector-zmk-module
       remote: 280Zo
       revision: main
+    # per-key RGB effects (reactive, ripple, rain, layer colors...)
+    # pinned: the module is young, bump deliberately
+    - name: zmk-rgb-matrix
+      remote: gudzpoz
+      revision: 3f1ce9b9869297cbbbac226d46bd16af9f20100c
 
   self:
     path: config
