@@ -1,0 +1,18 @@
+/*
+ * RGB matrix without a local LED strip.
+ *
+ * Used by the dongle (no LEDs) and by the right half: on the Bastard Keyboards
+ * PCB the LED data line is D1 (P0.06), which this firmware uses for the
+ * trackball IRQ. The node still exists so that both halves and the dongle
+ * share the same effects and stay in sync (see charybdis_rgb_fx.dtsi).
+ *
+ * To light the right half, move the trackball IRQ wire to a free pin (D16 or
+ * D14), change irq-gpios in charybdis_trackball/charybdis_pmw3610.dtsi, include
+ * charybdis_rgb.dtsi instead of this file in the right overlays and restore
+ * the right-half mapping (kept commented in the right overlays).
+ */
+#include "charybdis_rgb_fx.dtsi"
+
+&rgb_matrix {
+    mapping = <>;
+};

@@ -1,10 +1,2 @@
-/*
- * The dongle has no LEDs. It still declares the RGB matrix (without a strip)
- * so that it can send the layer state and the &rgb_matrix / &zone key presses
- * to the halves. See charybdis_rgb_fx.dtsi.
- */
-#include "charybdis_rgb_fx.dtsi"
-
-&rgb_matrix {
-    mapping = <>;
-};
+/* The dongle has no LEDs: see charybdis_rgb_none.dtsi. */
+#include "charybdis_rgb_none.dtsi"

@@ -3,25 +3,29 @@
  * zmk-rgb-matrix (effects in charybdis_rgb_fx.dtsi).
  *
  * ASSUMPTION - verify against your wiring:
- *   - LED data-in (DIN) wired to pro_micro D15 (nRF52840 P1.13) on BOTH halves.
+ *   - LED data-in (DIN): the Bastard Keyboards PCB wires it to the controller's
+ *     D3 pin in QMK naming (PD3) = pro_micro D1 = nice!nano P0.06.
+ *   - Only the LEFT half uses this file. On the right half P0.06 is the
+ *     trackball (PMW3610) IRQ, so the right half has no LED strip, see
+ *     charybdis_rgb_none.dtsi.
  *   - 29 LEDs per half, chained in the same order as the Bastard Keyboards
  *     Charybdis 4x6 PCB (QMK keyboards/bastardkb/charybdis/4x6). The order is
  *     set by "mapping" in each half's overlay.
  *
- * SPI3 is used because SPI0 is taken by the PMW3610 trackball on the right half.
+ * SPI3 drives the WS2812 data line.
  */
 #include <dt-bindings/led/led.h>
 
 &pinctrl {
     spi3_default: spi3_default {
         group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 1, 13)>;
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
         };
     };
 
     spi3_sleep: spi3_sleep {
         group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 1, 13)>;
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
             low-power-enable;
         };
     };
