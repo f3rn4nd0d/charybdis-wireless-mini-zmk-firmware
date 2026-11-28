@@ -154,7 +154,7 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <150>;
-            bindings = <&lt 7 ESC>, <&mo 6>; // hold, tap, double_tap
+            bindings = <&lt 8 ESC>, <&mo 7>; // hold, tap, double_tap
         };
 
         lt_nav: nav_layer_tap {
@@ -216,23 +216,23 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <250>;
-            bindings = <&mkp RCLK>, <&mo 6>;  // tap/hold, double_tap
+            bindings = <&mkp RCLK>, <&mo 7>;  // tap/hold, double_tap
         };
 
         // &tdtb (capa Num, tecla D): mantener = SCROLL, tocar = MOUSE, doble toque = BASE.
         // Se usaba en qwerty.keymap pero no estaba definido (el build fallaba).
-        // Capas: BASE 0, MOUSE 5, SCROLL 7.
+        // Capas: BASE 0, MOUSE 6, SCROLL 8.
         tdtb: td_mouse_scroll {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&httl 7 5>, <&to 0>;
+            bindings = <&httl 8 6>, <&to 0>;
         };
 
         td_bore: BASE_or_EXTRA {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            bindings = <&mo 4>, <&to 0>; // EXTRAS (4), BASE
+            bindings = <&mo 5>, <&to 0>; // EXTRAS (5), BASE
         };
 
         // Combo action: tap switches to last app (Alt+Tab), hold opens "all windows" (Ctrl+F10).
