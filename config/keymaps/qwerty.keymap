@@ -46,6 +46,15 @@
     };
 #endif
 
+    // Num + Nav a la vez = Sym (estaba en tu configuración anterior y se había perdido)
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        num_nav_sym {
+            if-layers = <1 2>;
+            then-layer = <3>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
         BASE {
