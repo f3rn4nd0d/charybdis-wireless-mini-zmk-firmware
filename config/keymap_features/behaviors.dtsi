@@ -1,6 +1,13 @@
+#ifdef CHARYBDIS_4X6
+// Charybdis 4x6: top row 0-11, then 12-47, thumbs 48-52 (+ extra thumbs 53 54 left, 55 right).
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41  // Left-hand keys.
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47  // Right-hand keys.
+#define THUMBS 48 49 50 51 52 53 54 55  // Thumb keys.
+#else
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38  // Left-hand keys.
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 39 40  // Right-hand keys.
 #define THUMBS 36 37 38 39 40  // Thumb keys.
+#endif
 
 / {
     behaviors {

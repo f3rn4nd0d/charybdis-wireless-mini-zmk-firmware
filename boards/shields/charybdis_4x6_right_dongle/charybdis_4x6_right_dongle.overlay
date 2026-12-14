@@ -1,0 +1,19 @@
+#include "../charybdis_4x6_common/charybdis_4x6.dtsi"
+#include "../charybdis_trackball/charybdis_pmw3610.dtsi"
+#include "../../config/trackball/charybdis_pointer.dtsi"
+#include "../charybdis_4x6_common/kscan_4x6.dtsi"
+
+// The matrix transform is 6 columns over because the left half is 6 columns wide.
+&default_transform {
+    col-offset = <6>;
+};
+
+&trackball {
+    status = "okay";
+};
+
+/* Enable the trackball listener on the peripheral with the sensor */
+&trackball_split {
+    device = <&trackball>;
+    status = "okay";
+};

@@ -17,3 +17,8 @@ siblings:
   - charybdis_left_dongle
   - charybdis_right_dongle
   - charybdis_dongle
+  - charybdis_4x6_left_bt
+  - charybdis_4x6_right_bt
+  - charybdis_4x6_left_dongle
+  - charybdis_4x6_right_dongle
+  - charybdis_4x6_dongle

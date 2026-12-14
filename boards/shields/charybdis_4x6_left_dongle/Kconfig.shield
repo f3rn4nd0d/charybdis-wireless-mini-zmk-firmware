@@ -1,0 +1,2 @@
+config SHIELD_CHARYBDIS_4X6_DONGLE_LEFT
+	def_bool $(shields_list_contains,charybdis_4x6_left_dongle)

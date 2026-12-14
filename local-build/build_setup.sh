@@ -157,7 +157,7 @@ build_firmware() {
   # charybdis_dongle is the central in dongle mode.
   # Skip when USB logging is enabled since both use USB CDC and conflict.
   local extra_snippet=""
-  if [[ "$ENABLE_USB_LOGGING" != "true" ]] && [[ "$target" == "charybdis_right_bt" || "$target" == "charybdis_dongle" ]]; then
+  if [[ "$ENABLE_USB_LOGGING" != "true" ]] && [[ "$target" == "charybdis_right_bt" || "$target" == "charybdis_dongle" || "$target" == "charybdis_4x6_right_bt" || "$target" == "charybdis_4x6_dongle" ]]; then
     extra_snippet="-S studio-rpc-usb-uart"
   fi
 

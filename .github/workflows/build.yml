@@ -243,7 +243,7 @@ jobs:
         # charybdis_right_bt is the central in BT split mode.
         # charybdis_dongle is the central in dongle mode.
         # Peripherals (left_bt, left_dongle, right_dongle) don't need it.
-        if [[ "$TARGET" == "charybdis_right_bt" || "$TARGET" == "charybdis_dongle" ]]; then
+        if [[ "$TARGET" == "charybdis_right_bt" || "$TARGET" == "charybdis_dongle" || "$TARGET" == "charybdis_4x6_right_bt" || "$TARGET" == "charybdis_4x6_dongle" ]]; then
           SNIPPET_OPTION="-DSNIPPET=studio-rpc-usb-uart"
         else
           SNIPPET_OPTION=""

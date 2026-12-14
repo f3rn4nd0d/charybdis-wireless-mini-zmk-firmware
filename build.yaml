@@ -38,6 +38,42 @@ include:
       # - focal
       # - graphite
 
+# ── Charybdis 4x6 (5 left thumb keys, 3 right) ─────────────────────────────
+  - name: bt_4x6
+    board: nice_nano//zmk
+    shield:
+      - charybdis_4x6_left_bt
+      - charybdis_4x6_right_bt
+    keymap:
+      - qwerty_4x6
+
+  - name: dongle_standard_nano_4x6
+    board: nice_nano//zmk
+    shield:
+      - charybdis_4x6_left_dongle
+      - charybdis_4x6_right_dongle
+      - charybdis_4x6_dongle
+    keymap:
+      - qwerty_4x6
+
+  # Prospector screen dongle for the 4x6 (XIAO BLE, no light sensor).
+  - name: dongle_prospector_xiao_no_sensor_4x6
+    board: xiao_ble//zmk
+    keymap:
+      - qwerty_4x6
+    builds:
+      - shield: charybdis_4x6_left_dongle
+        board: nice_nano//zmk
+      - shield: charybdis_4x6_right_dongle
+        board: nice_nano//zmk
+      - shield: "charybdis_4x6_dongle prospector_adapter"
+        extra_conf_files:
+          - dongle_prospector/dongle_prospector_common.conf
+          - dongle_prospector_layouts/dongle_prospector_layout_operator.conf
+          - dongle_prospector/dongle_prospector_no_sensor.conf
+        extra_dtc_overlay_files:
+          - dongle_prospector/dongle_prospector_no_sensor.overlay
+
 # ── Prospector Dongle (Display Screen) Firmwares ──────────────────────────
 
   # Prospector builds support any Waveshare screen with the ST7789V2 display driver IC

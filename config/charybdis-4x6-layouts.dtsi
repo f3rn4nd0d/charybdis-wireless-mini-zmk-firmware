@@ -1,0 +1,83 @@
+#include <physical_layouts.dtsi>
+
+/*
+ * Charybdis 4x6: 4 rows x 6 columns per half, 5 left thumb keys, 3 right thumb keys.
+ * Key order (56 keys) = keymap order:
+ *   0-11 top row, 12-47 the three rows of the mini, 48-52 the mini thumb keys,
+ *   53-54 extra left thumb keys (lower row), 55 extra right thumb key (lower row).
+ */
+/ {
+    charybdis_physical_layout: charybdis_physical_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Charybdis 4x6";
+        status = "okay";
+        kscan = <&kscan0>;
+        transform = <&default_transform>;
+
+        keys
+            //                       w   h     x    y      rot    rx    ry
+            // Top row (new on the 4x6)
+            = <&key_physical_attrs 100 100    0   38        0     0     0>
+            , <&key_physical_attrs 100 100  100   38        0     0     0>
+            , <&key_physical_attrs 100 100  200   12        0     0     0>
+            , <&key_physical_attrs 100 100  300    0        0     0     0>
+            , <&key_physical_attrs 100 100  400   12        0     0     0>
+            , <&key_physical_attrs 100 100  500   12        0     0     0>
+            , <&key_physical_attrs 100 100  900   12        0     0     0>
+            , <&key_physical_attrs 100 100 1000   12        0     0     0>
+            , <&key_physical_attrs 100 100 1100    0        0     0     0>
+            , <&key_physical_attrs 100 100 1200   12        0     0     0>
+            , <&key_physical_attrs 100 100 1300   38        0     0     0>
+            , <&key_physical_attrs 100 100 1400   38        0     0     0>
+            // Row 2
+            , <&key_physical_attrs 100 100    0  138        0     0     0>
+            , <&key_physical_attrs 100 100  100  138        0     0     0>
+            , <&key_physical_attrs 100 100  200  112        0     0     0>
+            , <&key_physical_attrs 100 100  300  100        0     0     0>
+            , <&key_physical_attrs 100 100  400  112        0     0     0>
+            , <&key_physical_attrs 100 100  500  112        0     0     0>
+            , <&key_physical_attrs 100 100  900  112        0     0     0>
+            , <&key_physical_attrs 100 100 1000  112        0     0     0>
+            , <&key_physical_attrs 100 100 1100  100        0     0     0>
+            , <&key_physical_attrs 100 100 1200  112        0     0     0>
+            , <&key_physical_attrs 100 100 1300  138        0     0     0>
+            , <&key_physical_attrs 100 100 1400  138        0     0     0>
+            // Row 3
+            , <&key_physical_attrs 100 100    0  238        0     0     0>
+            , <&key_physical_attrs 100 100  100  238        0     0     0>
+            , <&key_physical_attrs 100 100  200  212        0     0     0>
+            , <&key_physical_attrs 100 100  300  200        0     0     0>
+            , <&key_physical_attrs 100 100  400  212        0     0     0>
+            , <&key_physical_attrs 100 100  500  212        0     0     0>
+            , <&key_physical_attrs 100 100  900  212        0     0     0>
+            , <&key_physical_attrs 100 100 1000  212        0     0     0>
+            , <&key_physical_attrs 100 100 1100  200        0     0     0>
+            , <&key_physical_attrs 100 100 1200  212        0     0     0>
+            , <&key_physical_attrs 100 100 1300  238        0     0     0>
+            , <&key_physical_attrs 100 100 1400  238        0     0     0>
+            // Row 4
+            , <&key_physical_attrs 100 100    0  338        0     0     0>
+            , <&key_physical_attrs 100 100  100  338        0     0     0>
+            , <&key_physical_attrs 100 100  200  312        0     0     0>
+            , <&key_physical_attrs 100 100  300  300        0     0     0>
+            , <&key_physical_attrs 100 100  400  312        0     0     0>
+            , <&key_physical_attrs 100 100  500  312        0     0     0>
+            , <&key_physical_attrs 100 100  900  312        0     0     0>
+            , <&key_physical_attrs 100 100 1000  312        0     0     0>
+            , <&key_physical_attrs 100 100 1100  300        0     0     0>
+            , <&key_physical_attrs 100 100 1200  312        0     0     0>
+            , <&key_physical_attrs 100 100 1300  338        0     0     0>
+            , <&key_physical_attrs 100 100 1400  338        0     0     0>
+            // Thumb clusters: mini keys (left 3, right 2)
+            , <&key_physical_attrs 100 100  348  414        0     0     0>
+            , <&key_physical_attrs 100 100  348  414     1500   398   890>
+            , <&key_physical_attrs 100 100  348  420     3000   398   890>
+            , <&key_physical_attrs 100 100 1052  420  (-3000)  1102   890>
+            , <&key_physical_attrs 100 100 1052  414  (-1500)  1102   890>
+            // Extra thumb keys: left lower row (2), right lower row (1)
+            , <&key_physical_attrs 100 100  348  514     1500   398   890>
+            , <&key_physical_attrs 100 100  348  520     3000   398   890>
+            , <&key_physical_attrs 100 100 1052  520  (-3000)  1102   890>
+            ;
+    };
+};
