@@ -77,6 +77,15 @@ To see all the layers check out the [full render](keymap-drawer/all_layers/all_l
 - **ZMK Studio:** Supported on Bluetooth and the standard no-screen dongle builds for quick keymap adjustments. Prospector screen builds disable it to preserve RAM.
 
 
+## Charybdis 4x6 variant
+
+This fork also builds a **Charybdis 4x6** (4 rows x 6 columns, 5 left thumb keys, 3 right thumb keys).
+
+- Shields: `charybdis_4x6_left_bt`, `charybdis_4x6_right_bt`, `charybdis_4x6_left_dongle`, `charybdis_4x6_right_dongle`, `charybdis_4x6_dongle`.
+- Wiring follows the BastardKB 4x6 (QMK `bastardkb/charybdis/4x6/elitec`): same pins as the mini plus an extra top row on `pro_micro 21` (F4).
+- Keymap: [`qwerty_4x6.keymap`](config/keymaps/qwerty_4x6.keymap). Same keys as the mini, with a number row on top (`Esc 1-5 | 6-0 -`), **Copy / Paste** (`Ctrl+C` / `Ctrl+V`) on the two new left thumb keys and **Win (GUI)** on the new right thumb key.
+- Combos and home-row-mod hold triggers are shared: `#define CHARYBDIS_4X6` shifts every position by 12.
+
 ## Flash the Firmware
 
 Download your choice of firmware from the Releases page. Choose a combination of format (Bluetooth/Dongle) and layout (QWERTY, etc.), then follow the steps below to flash it to your keyboard
